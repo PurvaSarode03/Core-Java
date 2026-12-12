@@ -1,0 +1,72 @@
+package q2_linkedlist;
+
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.List;
+
+public class OperationImplementation implements Operation{
+	List<Emp> db = new LinkedList<Emp>();
+	
+
+	@Override
+	public void add(List<Emp> emps) {
+		db.addAll(emps);
+		System.out.println("added");
+	}
+
+	@Override
+	public void update(String name, int id, double sal) {
+		Iterator<Emp> iterator=db.iterator();
+	    while (iterator.hasNext()) {
+			Emp emp = (Emp) iterator.next();
+			if(emp.getId()==id) {
+				emp.setName(name);
+				emp.setSal(sal);
+				System.out.println("updated");
+				break;
+			}
+			
+		}
+	}
+
+	@Override
+	public void delete(int id) {
+		Iterator<Emp> iterator=db.iterator();
+		while (iterator.hasNext()) {
+			Emp emp = (Emp) iterator.next();
+			if(emp.getId()==id) {
+				iterator.remove();
+				break;
+			}
+			
+		}
+	}
+
+	@Override
+	public void show() {
+		Iterator<Emp> iterator=db.iterator();
+		while (iterator.hasNext()) {
+			Emp emp = (Emp) iterator.next();
+			System.out.println(emp);
+			
+		}
+	}
+		
+
+	@Override
+	public void search(int id) {
+		Iterator<Emp> iterator=db.iterator();
+		while (iterator.hasNext()) {
+			Emp emp = (Emp) iterator.next();
+			if(emp.getId()==id) {
+				System.out.println(emp);
+			}
+			
+		}
+		
+	}
+	
+	
+
+}
