@@ -1,0 +1,73 @@
+package q2_map;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Iterator;
+
+public class OperationImplementation implements Operation {
+	HashMap<Integer, Emp> db= new HashMap<>();
+
+	@Override
+	public void add(HashMap<Integer, Emp> hashmap) {
+		db.putAll(hashmap);
+		System.out.println("added");
+		
+	}
+
+	@Override
+	public void update(int id, Emp emp) {
+		for (Map.Entry<Integer, Emp> entry : db.entrySet()) {
+			Integer key = entry.getKey();
+			Emp val = entry.getValue();
+			if(key==id) {
+				db.replace(key, emp);
+				System.out.println("data is updated");
+				break;
+			}
+		}
+	
+}
+			
+		@Override
+	public void delete(int id) {
+	for (Map.Entry<Integer, Emp> entry : db.entrySet()) {
+		Integer key = entry.getKey();
+		Emp val = entry.getValue();
+		if (key==id) {
+			db.remove(key);
+			break;
+		}
+		
+		
+	}
+		
+	}
+
+	@Override
+	public void show() {
+		for (Map.Entry<Integer, Emp> entry : db.entrySet()) {
+			Integer key = entry.getKey();
+			Emp val = entry.getValue();
+			System.out.println(key+"--"+val);
+			
+		}
+		
+	}
+
+	@Override
+	public void search(int id) {
+		for (Map.Entry<Integer, Emp> entry : db.entrySet()) {
+			Integer key = entry.getKey();
+			Emp val = entry.getValue();
+			if(key==id) {
+				System.out.println(val);
+			}
+			
+		}
+		
+	}
+	
+	
+	
+
+}
