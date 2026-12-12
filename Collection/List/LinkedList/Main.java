@@ -1,40 +1,54 @@
-package q2_map;
+package q2_linkedlist;
 
-import java.util.HashMap;
+import java.util.LinkedList;
+import java.util.List;
+
+
 
 public class Main {
 public static void main(String[] args) {
 	
-	Emp emp= new Emp();
-	emp.setId(1);
-	emp.setName("purva");
-	emp.setSal(6687687);
 	
+	
+	Emp emp= new Emp();
+	emp.setName("purva");
+	emp.setId(1);
+	emp.setSal(1111);
 	
 	Emp emp2= new Emp();
-	emp2.setId(2);
-	emp2.setName("sayali");
-    emp2.setSal(876868);
+	emp2.setName("priyanshu");
+    emp2.setId(2);	
+    emp2.setSal(111000);
     
-    Emp emp3= new Emp();
+    Emp emp3 = new Emp();
+    emp3.setName("shrushti");
     emp3.setId(3);
-    emp3.setName("bhavesh");
-    emp3.setSal(34235);
+    emp3.setSal(289887);
+
     
-    HashMap<Integer,Emp> map = new HashMap<Integer, Emp>();
-    map.put(1, emp);
-    map.put(2, emp2);
-    map.put(3, emp3);
+    Emp  emp4= new Emp();
+    emp4.setName("grishma");
+    emp4.setId(4);
+    emp4.setSal(3333322);
     
-    OperationImplementation implementation = new OperationImplementation();
-    implementation.add(map);
-    implementation.show();
-    implementation.update(1, emp3);
-    implementation.show();
-    implementation.search(2);
-    implementation.delete(3);
-    implementation.show();
-	
-	
+    
+    List<Emp> list= new LinkedList<>();
+    list.add(emp);
+    list.add(emp2);
+    list.add(emp3);
+    list.add(emp4);
+    
+    OperationImplementation implementation= new OperationImplementation();
+implementation.add(list);
+implementation.show();
+implementation.update("shashank", 2, 879998);
+implementation.show();
+implementation.delete(3);
+implementation .show();
+implementation.search(2);
+implementation.show();
+
+    
+    
 }
 }
