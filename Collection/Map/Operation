@@ -1,0 +1,18 @@
+package q2_map;
+
+import java.util.HashMap;
+
+public interface Operation {
+
+	void add(HashMap<Integer, Emp> hashmap);
+	
+	void update(int id,Emp emp);
+	
+	void delete(int id);
+	
+	void show();
+	
+	void search(int id);
+	
+	
+}
