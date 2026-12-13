@@ -1,4 +1,4 @@
-
+//static import= Static import allows us to access static members (variables and methods) of a class directly without using the class name
 import static java.lang.System.*;
 import  static java.lang.Math.*;
 
